@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Takımım</title>
+<style>
+:root{--bg:#080b14;--card:#11182a;--card2:#0d1423;--text:#f7f9fc;--muted:#96a2b8;--line:#26304a;--purple:#7c5cff;--green:#22d3a6}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:radial-gradient(circle at 10% 0,#221a52 0,transparent 25%),linear-gradient(#080b14,#0d1220);color:var(--text)}
+.wrap{max-width:1120px;margin:auto;padding:0 20px}nav{position:sticky;top:0;z-index:10;background:#080b14dd;backdrop-filter:blur(14px);border-bottom:1px solid #ffffff12}
+nav .wrap{height:68px;display:flex;align-items:center;justify-content:space-between}.brand{font-weight:900;display:flex;gap:10px;align-items:center}.logo{width:40px;height:40px;border-radius:13px;background:linear-gradient(135deg,var(--purple),#9d86ff);display:grid;place-items:center}
+nav a{color:var(--muted);text-decoration:none;font-size:14px}.links{display:flex;gap:22px}
+.hero{text-align:center;padding:86px 0 36px}.pill{display:inline-block;padding:8px 12px;border-radius:999px;background:#7c5cff20;color:#cfc8ff;border:1px solid #7c5cff42;font-size:13px;font-weight:800}
+h1{font-size:clamp(44px,7vw,76px);line-height:.98;letter-spacing:-3px;margin:20px auto 16px;max-width:900px}.grad{background:linear-gradient(90deg,#fff,#b8aaff,#75e7c6);-webkit-background-clip:text;color:transparent}.lead{max-width:760px;margin:auto;color:var(--muted);font-size:18px;line-height:1.6}
+.ask{max-width:850px;margin:34px auto 0;padding:18px;background:#ffffff08;border:1px solid #ffffff14;border-radius:24px;text-align:left;box-shadow:0 28px 80px #0007}.ask label{font-size:12px;font-weight:900;color:#cbd3e2}.ask textarea{width:100%;min-height:125px;margin-top:10px;border:1px solid #ffffff12;border-radius:16px;background:#090f1c;color:white;padding:16px;font:inherit;font-size:16px;outline:none;resize:vertical}.actions{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:12px}.hint{font-size:12px;color:var(--muted)}
+button,.btn{border:0;border-radius:13px;padding:13px 16px;font-weight:900;cursor:pointer}.primary{background:linear-gradient(135deg,var(--purple),#6746f5);color:#fff;box-shadow:0 12px 30px #7c5cff42}.ghost{background:#ffffff0a;color:#fff;border:1px solid #ffffff12}
+.examples{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:1000px;margin:24px auto 0}.example{padding:16px;border:1px solid #ffffff12;border-radius:18px;background:#ffffff07;text-align:left;cursor:pointer}.example b{display:block;margin:8px 0 4px}.example small{color:var(--muted)}
+section{padding:70px 0}.kicker{font-size:12px;font-weight:900;letter-spacing:1px;color:#9c88ff}h2{font-size:clamp(30px,4vw,48px);letter-spacing:-1.6px;margin:8px 0 12px}.sectionlead{color:var(--muted);max-width:760px;line-height:1.6}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:28px}.card{padding:21px;border-radius:21px;background:linear-gradient(#ffffff09,#ffffff05);border:1px solid #ffffff12}.card h3{margin:12px 0 7px}.card p{color:var(--muted);font-size:14px;line-height:1.55;margin:0}.joke{margin-top:14px;padding:12px;border-radius:13px;background:#22d3a611;color:#bff8e8;border:1px solid #22d3a62a;font-size:12px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-top:26px}.step{padding:18px;border-radius:18px;background:var(--card2);border:1px solid #ffffff12}.step span{color:#9d88ff;font-weight:900;font-size:12px}.step h3{font-size:16px}.step p{color:var(--muted);font-size:13px}
+#workspace{display:none;padding-top:30px}#workspace.show{display:block}.workspace{display:grid;grid-template-columns:.85fr 1.15fr;gap:16px}.panel{padding:20px;border-radius:22px;background:var(--card);border:1px solid #ffffff12}.sub{font-size:13px;color:var(--muted)}.tags{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0}.tag{font-size:11px;padding:7px 9px;border-radius:999px;background:#7c5cff1d;color:#cfc7ff;border:1px solid #7c5cff33}
+.questions{display:grid;gap:9px;margin-top:12px}.q{padding:12px;border-radius:13px;background:#090f1c;border:1px solid #ffffff12}.q label{font-size:12px;font-weight:800}.q input{width:100%;margin-top:7px;background:transparent;border:0;border-bottom:1px solid #ffffff18;color:white;outline:none;padding:5px 0}
+.team{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:14px}.agent{padding:15px;border-radius:16px;background:#090f1c;border:1px solid #ffffff12}.top{display:flex;gap:10px;align-items:center}.avatar{width:42px;height:42px;border-radius:13px;background:#7c5cff20;display:grid;place-items:center;font-size:21px}.agent small,.agent p{color:var(--muted)}.agent p{font-size:12px;line-height:1.45}
+.result{display:none;margin-top:14px;padding:17px;border-radius:17px;background:#22d3a60d;border:1px solid #22d3a62b}.result.show{display:block}.verdict{font-size:23px;font-weight:950;margin:7px 0}.resultgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.mini{padding:12px;border-radius:13px;background:#ffffff07;border:1px solid #ffffff12}.mini p{color:var(--muted);font-size:12px;line-height:1.45}
+.cta{text-align:center;padding:56px 22px;border-radius:26px;background:linear-gradient(135deg,#7c5cff22,#22d3a611);border:1px solid #ffffff12}.cta p{color:var(--muted);max-width:680px;margin:10px auto 22px;line-height:1.6}footer{padding:28px 0 42px;color:var(--muted);font-size:12px}
+.status{display:none;margin:12px 0;padding:12px 14px;border-radius:13px;background:#7c5cff12;border:1px solid #7c5cff30;color:#d9d4ff;font-size:12px;line-height:1.5}.status.show{display:block}.spinner{display:inline-block;width:12px;height:12px;border:2px solid #ffffff40;border-top-color:#fff;border-radius:50%;animation:spin .8s linear infinite;margin-right:7px;vertical-align:-2px}@keyframes spin{to{transform:rotate(360deg)}}.agent-analyses{display:grid;gap:10px;margin-top:14px}.analysis-card{padding:14px;border-radius:15px;background:#0b1120;border:1px solid #ffffff12}.analysis-card h4{margin:0 0 7px;font-size:13px}.analysis-card p{margin:0;color:#c5cedd;font-size:12px;line-height:1.55;white-space:pre-wrap}.final-summary{margin:12px 0;padding:13px;border-radius:13px;background:#ffffff07;color:#d7deea;font-size:13px;line-height:1.55}.result-section{margin-top:12px}.result-section b{font-size:12px}.result-section ul{margin:8px 0 0;padding-left:18px;color:var(--muted);font-size:12px;line-height:1.5}.errorbox{display:none;margin-top:12px;padding:12px;border-radius:13px;background:#ff6b6b12;border:1px solid #ff6b6b33;color:#ffc9c9;font-size:12px}.errorbox.show{display:block}.primary:disabled{opacity:.6;cursor:wait;transform:none}
+@media(max-width:850px){.grid3,.examples,.steps{grid-template-columns:1fr 1fr}.workspace{grid-template-columns:1fr}}@media(max-width:620px){.links{display:none}.grid3,.examples,.steps,.team,.resultgrid{grid-template-columns:1fr}.actions{flex-direction:column;align-items:stretch}h1{letter-spacing:-2px}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><div class="brand"><div class="logo">🧠</div>AI Takımım</div><div class="links"><a href="#info">Neler yapar?</a><a href="#how">Nasıl çalışır?</a><a href="#demo">Demo</a></div></div></nav>
+
+<header class="hero"><div class="wrap">
+<div class="pill">✨ Tek AI yetmez diyorsan, hoş geldin.</div>
+<h1><span class="grad">Problemini anlat.</span><br>AI ekibini biz kuralım.</h1>
+<p class="lead">AI Takımım problemini önce anlamaya çalışır; sonra araştırmacı, analist, eleştirmen ve stratejist gibi uzmanlardan sana özel bir ekip kurar.</p>
+
+<div class="ask" id="demo">
+<label>BUGÜN NEYİ ÇÖZMEYE ÇALIŞIYORUZ?</label>
+<textarea id="problem" placeholder="Örn: 5 milyon TL birikimim var. Gayrimenkul mü almalıyım, nakitte mi kalmalıyım?"></textarea>
+<div class="actions"><div class="hint">Uzun yazabilirsin. Karmaşık problemleri seviyoruz. 😄</div><button class="primary" onclick="build()">AI TAKIMIMI KUR →</button></div>
+</div>
+
+<div class="examples">
+<div class="example" onclick="fill('5 milyon TL birikimim var. Gayrimenkul mü almalıyım, nakitte mi kalmalıyım?')">🏠<b>Yatırım</b><small>Gayrimenkul mü, nakit mi?</small></div>
+<div class="example" onclick="fill('50 bin TL bütçem var. İş ve AI kullanımı için hangi laptopu almalıyım?')">💻<b>Satın Alma</b><small>Hangi laptop bana uygun?</small></div>
+<div class="example" onclick="fill('İki iş teklifi aldım. Hangisini seçmeliyim?')">💼<b>Kariyer</b><small>İki tekliften hangisi?</small></div>
+<div class="example" onclick="fill('Yeni bir mobil uygulama fikrim var. Buna zaman ve para yatırmalı mıyım?')">🚀<b>İş Fikri</b><small>Bu fikir gerçekten değer mi?</small></div>
+</div>
+</div></header>
+
+<section id="info"><div class="wrap">
+<div class="kicker">AI TAKIMIM NE YAPAR?</div><h2>Tek cevap değil, <span class="grad">farklı bakış açıları</span> üretir.</h2>
+<p class="sectionlead">Bazı kararlar tek bir “doğru cevap” istemez. Araştırma, karşılaştırma, risk analizi ve biraz da itiraz gerekir.</p>
+<div class="grid3">
+<div class="card">🧩<h3>Problemini parçalar</h3><p>Ne sorduğunu değil, aslında neye karar vermeye çalıştığını anlamaya çalışır.</p><div class="joke">“Hangi laptop?” bazen “Gereksiz yere fazla para mı harcıyorum?” demektir.</div></div>
+<div class="card">👥<h3>Sana özel takım kurar</h3><p>Yatırım sorusuna finansçı, laptop sorusuna teknoloji uzmanı çağırır. Her problem aynı ekip değildir.</p><div class="joke">Gayrimenkulde seyahat planlayıcısı çıkarsa bize haber ver. 😅</div></div>
+<div class="card">⚔️<h3>Kendi fikrine itiraz eder</h3><p>Eleştirmen, diğer uzmanların varsayımlarını zorlar. Amaç seni onaylamak değil, kör noktaları bulmaktır.</p><div class="joke">“Harika fikir!” kolay. “Bunu ne batırır?” daha değerlidir.</div></div>
+<div class="card">🔎<h3>Eksik bilgiyi fark eder</h3><p>Analize başlamadan önce sana problemine özel doğru soruları sorar.</p></div>
+<div class="card">📊<h3>Alternatifleri karşılaştırır</h3><p>Artı, eksi, fırsat maliyeti ve riskleri aynı çerçevede değerlendirir.</p></div>
+<div class="card">🧠<h3>Final Brief üretir</h3><p>Uzmanların görüşlerini tek kararda toplar; anlaşmazlıkları saklamaz.</p></div>
+</div></div></section>
+
+<section id="how"><div class="wrap"><div class="kicker">4 ADIMDA</div><h2>Bir problem girersin. <span class="grad">Bir ekip çıkar.</span></h2>
+<div class="steps">
+<div class="step"><span>01</span><h3>Problemini anlat</h3><p>Kararını doğal şekilde yaz.</p></div>
+<div class="step"><span>02</span><h3>Eksikler belirlenir</h3><p>İyi analiz için gereken bilgiler çıkarılır.</p></div>
+<div class="step"><span>03</span><h3>Takım kurulur</h3><p>Probleme özel uzman roller atanır.</p></div>
+<div class="step"><span>04</span><h3>Final Brief gelir</h3><p>Riskler, fırsatlar ve sonraki adımlar özetlenir.</p></div>
+</div></div></section>
+
+<section id="workspace"><div class="wrap">
+<div class="kicker">AI COMMAND CENTER</div><h2>Takımın hazır.</h2><p class="sectionlead" id="problemText"></p>
+<div class="workspace">
+<div class="panel"><h3>Problem Router</h3><div class="sub">Problemini gerçek AI analiz ediyor.</div><div class="status" id="buildStatus"><span class="spinner"></span>Problem sınıflandırılıyor, doğru uzmanlar seçiliyor...</div><div class="tags" id="tags"></div><h3>Eksik Bilgiler</h3><div class="sub">Bu soruların cevapları final kararı gerçekten değiştirebilir.</div><div class="questions" id="questions"></div><button id="analyzeBtn" class="primary" style="width:100%;margin-top:14px" onclick="analyze()">UZMANLARI ÇALIŞTIR →</button><div class="errorbox" id="errorBox"></div></div>
+<div class="panel"><h3>AI Takımın</h3><div class="sub">Roller problemine göre AI tarafından oluşturulur.</div><div class="team" id="team"></div><div class="status" id="analysisStatus"><span class="spinner"></span>Uzmanlar bağımsız çalışıyor. Gerekiyorsa güncel web araştırması da yapılıyor...</div><div class="agent-analyses" id="agentAnalyses"></div><div class="result" id="result"><div class="sub">TEAM LEAD · FINAL BRIEF</div><div class="verdict" id="verdict"></div><div class="sub" id="confidence"></div><div class="final-summary" id="finalSummary"></div><div id="finalSections"></div></div></div>
+</div></div></section>
+
+<section><div class="wrap"><div class="cta"><div class="kicker">KÜÇÜK BİR NOT</div><h2>Bu site sana düşünmeyi bırak demiyor.<br><span class="grad">Daha iyi düşün diyor.</span></h2><p>AI Takımım karar destek için tasarlanmıştır. Finans, sağlık ve hukuk gibi yüksek riskli alanlarda profesyonel görüşün yerini almaz.</p><a class="btn primary" href="#demo">Bir problem dene</a></div></div></section>
+<footer><div class="wrap">© 2026 AI Takımım · Tek AI değil. Doğru problem için doğru takım.</div></footer>
+
+<script>
+const API_ENDPOINT = "/.netlify/functions/ai-team";
+let currentProblem = "";
+let architecture = null;
+
+function fill(t){
+  document.getElementById("problem").value=t;
+  document.getElementById("demo").scrollIntoView({behavior:"smooth"});
+}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]));}
+function setError(msg){const e=document.getElementById("errorBox");e.textContent=msg||"";e.classList.toggle("show",Boolean(msg));}
+async function postAI(payload){
+  const r=await fetch(API_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
+  let data={};
+  try{data=await r.json()}catch{}
+  if(!r.ok) throw new Error(data.error || "AI servisine ulaşılamadı.");
+  return data;
+}
+
+async function build(){
+  const text=document.getElementById("problem").value.trim();
+  if(!text){alert("Önce problemini yaz.");return}
+  currentProblem=text; architecture=null; setError("");
+  const ws=document.getElementById("workspace"); ws.classList.add("show");
+  document.getElementById("problemText").textContent='“'+text+'”';
+  document.getElementById("tags").innerHTML="";
+  document.getElementById("questions").innerHTML="";
+  document.getElementById("team").innerHTML="";
+  document.getElementById("agentAnalyses").innerHTML="";
+  document.getElementById("result").classList.remove("show");
+  document.getElementById("buildStatus").classList.add("show");
+  setTimeout(()=>ws.scrollIntoView({behavior:"smooth"}),60);
+  try{
+    const data=await postAI({action:"build",problem:text});
+    architecture=data.architecture;
+    const fresh=architecture.needs_current_information?"Güncel veri gerekli":"Güncel veri kritik değil";
+    document.getElementById("tags").innerHTML=[architecture.category,architecture.decision_type,fresh,"Risk: "+architecture.risk_level].map(x=>'<span class="tag">'+esc(x)+'</span>').join("");
+    document.getElementById("questions").innerHTML=architecture.questions.map((q,i)=>'<div class="q"><label>'+(i+1)+'. '+esc(q)+'</label><input data-q="'+i+'" placeholder="Cevabını yaz..."></div>').join("");
+    document.getElementById("team").innerHTML=architecture.agents.map(a=>'<div class="agent"><div class="top"><div class="avatar">'+esc(a.emoji)+'</div><div><b>'+esc(a.role)+'</b><br><small>'+(a.needs_web?'Web araştırması kullanabilir':'AI uzman rolü')+'</small></div></div><p>'+esc(a.mission)+'</p></div>').join("");
+  }catch(err){setError(err.message)}
+  finally{document.getElementById("buildStatus").classList.remove("show")}
+}
+
+async function analyze(){
+  if(!architecture){setError("Önce AI takımını oluştur.");return}
+  setError("");
+  const btn=document.getElementById("analyzeBtn");btn.disabled=true;btn.textContent="UZMANLAR ÇALIŞIYOR...";
+  document.getElementById("analysisStatus").classList.add("show");
+  document.getElementById("agentAnalyses").innerHTML="";
+  document.getElementById("result").classList.remove("show");
+  const inputs=[...document.querySelectorAll("#questions input")];
+  const answers=inputs.map(x=>x.value.trim());
+  try{
+    const data=await postAI({action:"analyze",problem:currentProblem,answers,architecture});
+    document.getElementById("agentAnalyses").innerHTML=data.analyses.map(a=>'<div class="analysis-card"><h4>'+esc(a.emoji)+' '+esc(a.role)+'</h4><p>'+esc(a.analysis)+'</p></div>').join("");
+    const f=data.final;
+    document.getElementById("verdict").textContent=f.verdict;
+    document.getElementById("confidence").textContent='Takım yakınsama skoru: %'+f.confidence;
+    document.getElementById("finalSummary").textContent=f.executive_summary;
+    const section=(title,items)=>'<div class="result-section"><b>'+title+'</b><ul>'+items.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>';
+    document.getElementById("finalSections").innerHTML=section("🟢 Fırsatlar",f.opportunities)+section("🔴 Riskler",f.risks)+section("⚔️ Takımın anlaşamadığı yerler",f.disagreements)+section("➡️ Sonraki aksiyonlar",f.next_actions)+'<div class="result-section"><b>Not</b><p class="sub" style="margin-top:7px">'+esc(f.caveat)+'</p></div>';
+    document.getElementById("result").classList.add("show");
+    document.getElementById("result").scrollIntoView({behavior:"smooth",block:"center"});
+  }catch(err){setError(err.message)}
+  finally{
+    document.getElementById("analysisStatus").classList.remove("show");
+    btn.disabled=false;btn.textContent="UZMANLARI ÇALIŞTIR →";
+  }
+}
+</script>
+</body></html>
